@@ -9,15 +9,16 @@ def detect_emotion():
     """Analyze the text and return the emotion scores."""
     text_to_analyze = request.args.get('textToAnalyze')
     response = emotion_detector(text_to_analyze)
-    
+
     # Task 7: Error handling for blank input
     if response['dominant_emotion'] is None:
         return "Invalid text! Please try again!"
-    
+
     return (
         f"For the given statement, the system response is "
-        f"'anger': {response['anger']}, 'disgust': {response['disgust']}, 'fear': {response['fear']}, "
-        f"'joy': {response['joy']} and 'sadness': {response['sadness']}. "
+        f"'anger': {response['anger']}, 'disgust': {response['disgust']}, "
+        f"'fear': {response['fear']}, 'joy': {response['joy']} "
+        f"and 'sadness': {response['sadness']}. "
         f"The dominant emotion is {response['dominant_emotion']}."
     )
 
